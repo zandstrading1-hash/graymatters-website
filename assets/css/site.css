@@ -16,7 +16,8 @@
   --brass-lt: #e7c48c;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --header-h: 112px;
+  --header-h: 132px;
+  --brand-size: clamp(228px, 18vw, 268px);
   --wrap: 1320px;
   --pad: clamp(20px, 4vw, 48px);
   --radius: 4px;
@@ -70,43 +71,19 @@ em { font-style: italic; }
 /* ---------- Header ---------- */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h); transition: background .3s, box-shadow .3s; background: rgba(248, 245, 238, .97); box-shadow: 0 1px 0 var(--sand); }
 .header-inner { height: 100%; max-width: calc(1600px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-/* Match the widths of the web fonts while they load. */
-@font-face { font-family: "GM Serif Fallback"; src: local("Georgia Bold"), local("Times New Roman Bold"), local("Noto Serif Bold"); font-weight: 600; size-adjust: 80%; }
-@font-face { font-family: "GM Sans Fallback"; src: local("Segoe UI"), local("Arial"), local("Roboto"); font-weight: 500; size-adjust: 92%; }
-/* Show the supplied emblem beside its wording so the tagline stays readable. */
-.brand { flex: none; text-decoration: none; }
-.gm-lockup {
-  display: inline-flex; vertical-align: middle; align-items: center; gap: .34em;
-  font-size: clamp(30px, 2.64vw, 40px); color: var(--char);
-  --gm-ink: var(--sage-dark); --gm-rule: var(--brass); --gm-filter: url(#gm-olive);
+/* Keep every line of the supplied stacked logo in the original image. */
+.brand { flex: none; display: block; width: var(--header-h); }
+.brand img, .footer-brand img { width: 100%; height: auto; filter: url(#gm-olive);
+  /* Exclude the wall around the complete mark, including the vignette at the corners. */
+  clip-path: polygon(24% 10%, 77% 10%, 77% 61%, 97% 62%, 97% 82%, 88% 83%, 88% 91%, 18% 91%, 18% 83%, 7.6% 82%, 7.6% 62%, 24% 61%);
 }
-.gm-symbol { width: 2.15em; aspect-ratio: 1; overflow: hidden; flex: none; position: relative;
-  /* Exclude the cast shadow below the hand in the photograph. */
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 67% 100%, 67% 93%, 55% 96%, 48% 95.6%, 41% 94%, 34% 91.4%, 28% 87.8%, 23% 83%, 17% 75%, 0 75%);
+body.has-hero .site-header:not(.is-solid) .brand { align-self: flex-start; width: var(--brand-size); }
+body.has-hero .site-header:not(.is-solid) .brand img, .footer-brand img {
+  filter: url(#gm-champagne) drop-shadow(0 1px 3px rgba(16,13,9,.72));
 }
-.gm-symbol img { position: absolute; width: 192%; max-width: none; height: auto; top: -19%; left: -47%; filter: var(--gm-filter); }
-.gm-type { display: grid; gap: .16em; text-align: center; white-space: nowrap; }
-.gm-name { font: 600 1em/1 "Cormorant Garamond", "GM Serif Fallback", Georgia, serif; font-variant: small-caps; letter-spacing: .025em; }
-.gm-service, .gm-motto { text-transform: uppercase; font: 500 .36em/1.25 "Jost", "GM Sans Fallback", sans-serif; letter-spacing: .29em; }
-.gm-service { display: flex; gap: .8em; align-items: center; color: var(--gm-ink); }
-.gm-service::before, .gm-service::after { content: ""; height: 1px; flex: 1; background: var(--gm-rule); }
-.gm-motto { font-size: max(.288em, 9px); line-height: 1.4; letter-spacing: .225em; }
-body.has-hero .site-header:not(.is-solid) .gm-lockup, .footer-brand .gm-lockup {
-  color: #fffdf6; --gm-ink: #ffedc3; --gm-rule: var(--brass-lt); --gm-filter: url(#gm-champagne);
-  text-shadow: 0 1px 5px rgba(16,13,9,.62);
-}
-body.has-hero .site-header:not(.is-solid)::before { content: ""; position: absolute; inset: 0 0 -75px; pointer-events: none; z-index: -1;
-  background: linear-gradient(180deg, rgba(21,19,14,.52),transparent), radial-gradient(ellipse 460px 160px at 165px 24px, rgba(21,19,14,.42), transparent); }
-@media (max-width: 1099.98px) {
-  .header-inner { gap: 10px; }
-  .gm-lockup { font-size: clamp(23px, 7.64vw, 33px); }
-  .gm-motto { letter-spacing: .17em; }
-}
-@media (max-width: 360px) {
-  .header-inner { gap: 8px; }
-  .gm-lockup { gap: .22em; font-size: clamp(23px, 7.5vw, 26px); }
-  .gm-motto { letter-spacing: .115em; }
-}
+body.has-hero .site-header:not(.is-solid)::before { content: ""; position: absolute; inset: 0 0 -150px; pointer-events: none; z-index: -1;
+  background: linear-gradient(180deg, rgba(21,19,14,.52),transparent), radial-gradient(ellipse 460px 220px at 165px 24px, rgba(21,19,14,.42), transparent); }
+@media (max-width: 1099.98px) { .header-inner { gap: 10px; } }
 body.has-hero .site-header:not(.is-solid) .btn-primary { background: var(--linen); color: var(--sage-deep); }
 body.has-hero .site-header:not(.is-solid) .btn-primary:hover { background: var(--sage-soft); }
 body.has-hero .site-header:not(.is-solid) { background: transparent; box-shadow: none; }
@@ -155,7 +132,7 @@ body.has-hero .site-header:not(.is-solid) .nav-toggle { color: #fff; border-colo
   .nav-cta .header-phone .icon { color: var(--sage-lt); }
 }
 @media (max-width: 599.98px) {
-  :root { --header-h: 96px; }
+  :root { --header-h: 116px; --brand-size: clamp(192px, 55vw, 222px); }
   .nav-toggle .label { display: none; }
 }
 @media (min-width: 1100px) {
@@ -191,7 +168,7 @@ body.has-hero .site-header:not(.is-solid) .nav-toggle { color: #fff; border-colo
   linear-gradient(90deg, rgba(29, 27, 22, .82) 0%, rgba(29, 27, 22, .5) 42%, rgba(29, 27, 22, .05) 75%),
   linear-gradient(0deg, rgba(29, 27, 22, .8) 0%, rgba(29, 27, 22, 0) 38%); }
 @keyframes slowzoom { from { transform: scale(1.08); } to { transform: scale(1); } }
-.hero-inner { position: relative; z-index: 1; width: 100%; max-width: calc(1600px + 2 * var(--pad)); margin: 0 auto; padding: max(140px, calc(var(--header-h) + 40px)) var(--pad) 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-inner { position: relative; z-index: 1; width: 100%; max-width: calc(1600px + 2 * var(--pad)); margin: 0 auto; padding: calc(var(--brand-size) + 14px) var(--pad) 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .hero-copy { max-width: 1000px; padding-bottom: clamp(36px, 6vh, 70px); }
 .hero h1, .banner h1, .section-head h2 { text-wrap: balance; }
 .hero-eyebrow { text-wrap: balance; display: flex; align-items: center; gap: 14px; font-size: .95rem; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-lt); margin-bottom: 22px; }
@@ -340,7 +317,7 @@ body.has-hero .site-header:not(.is-solid) .nav-toggle { color: #fff; border-colo
 .banner-short { min-height: clamp(380px, 48vh, 520px); }
 .banner-media, .banner-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .banner-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(29, 27, 22, .85) 0%, rgba(29, 27, 22, .5) 55%, rgba(29, 27, 22, .68) 100%); }
-.banner-body { position: relative; padding-top: max(144px, calc(var(--header-h) + 80px)); padding-bottom: clamp(44px, 6vw, 80px); }
+.banner-body { position: relative; padding-top: calc(var(--brand-size) + 14px); padding-bottom: clamp(44px, 6vw, 80px); }
 .banner h1 { color: #fff; margin-bottom: 14px; }
 .banner p { font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); max-width: 640px; color: rgba(255, 255, 255, .9); margin: 0; }
 .breadcrumb { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; font-size: .9rem; letter-spacing: .04em; color: rgba(255, 255, 255, .75); }
@@ -509,7 +486,7 @@ body.has-hero .site-header:not(.is-solid) .nav-toggle { color: #fff; border-colo
 .site-footer a { color: #fff; text-decoration: none; }
 .site-footer a:hover { color: var(--brass-lt); }
 .footer-top { display: grid; gap: 44px; }
-.footer-brand .gm-lockup { font-size: clamp(26px, 2.15vw, 32px); margin-bottom: 22px; }
+.footer-brand img { width: min(100%, 250px); margin: -20px 0 12px; }
 .footer-brand p { max-width: 320px; }
 .footer-phone { display: block; font-family: var(--serif); font-size: 1.9rem; font-weight: 600; }
 .footer-mail { overflow-wrap: anywhere; }
